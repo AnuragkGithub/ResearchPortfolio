@@ -41,6 +41,7 @@ export default function AcademicLayout({
     : "--:--:--";
 
   const links = [
+    ["CV / Resume", "/cv"],
     ["Subjects Taught", "/subjects-taught"],
     ["Notes", "/notes"],
     ["Exploration", "/exploration"],

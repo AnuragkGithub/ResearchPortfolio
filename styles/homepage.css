@@ -1,0 +1,629 @@
+.app.hasCustomAccent {
+  --accent: var(--user-accent) !important;
+  --accent-soft: var(--user-accent) !important;
+  --accent-strong: var(--user-accent) !important;
+  --accent-contrast: var(--user-accent-contrast) !important;
+  --accent-glow: 0 10px 28px color-mix(in srgb, var(--user-accent) 24%, transparent) !important;
+}
+
+.app.light:not(.hasCustomAccent) { --accent-contrast: #ffffff !important; }
+.app.dark:not(.hasCustomAccent),
+.app.cyber:not(.hasCustomAccent) { --accent-contrast: #15201c !important; }
+
+.app.high-contrast.light {
+  --text-muted: #39443f !important;
+  --border: #87958a !important;
+}
+
+.app.high-contrast.dark,
+.app.high-contrast.cyber {
+  --text-muted: #e2eee7 !important;
+  --border: #899b91 !important;
+}
+
+.appShellContent {
+  --rail-width: 72px;
+  min-height: 100vh;
+}
+
+.academicRail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1300;
+  display: flex;
+  width: var(--rail-width);
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 7px;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  box-shadow: 5px 0 22px rgba(20, 35, 29, 0.045);
+}
+
+.academicRailBrand {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Literata', Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.academicRail > nav {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.academicRail > nav::-webkit-scrollbar { display: none; }
+
+.academicRailLink {
+  display: flex;
+  min-height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 2px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  text-align: center;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.academicRailIcon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  color: currentColor;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.academicRailLabel {
+  max-width: 64px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.academicRailLink:hover,
+.academicRailLink.active {
+  background: var(--panel-strong);
+  color: var(--accent);
+}
+
+.academicRailLink.active .academicRailIcon {
+  border-bottom: 1px solid var(--accent);
+}
+
+.academicRailProfile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.routeContent {
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--rail-width);
+}
+
+.mobileAcademicNav { display: none; }
+
+body.app .portfolioAppContent {
+  display: block;
+  overflow: clip;
+}
+
+body.app .navbar {
+  left: calc(50% + 36px) !important;
+  top: 14px !important;
+  width: min(94%, 1320px) !important;
+  min-height: 66px;
+  padding: 9px 18px !important;
+  border-radius: 6px !important;
+  background: color-mix(in srgb, var(--bg) 88%, transparent) !important;
+  box-shadow: 0 10px 34px rgba(20, 35, 29, 0.1) !important;
+}
+
+body.app .heroSplitStage {
+  height: auto !important;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 76% 43%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 36%),
+    var(--home-bg) !important;
+}
+
+body.app .heroSplitPin {
+  position: relative !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 100svh !important;
+  padding: 132px clamp(24px, 7vw, 110px) 86px !important;
+}
+
+body.app .sharedNavbar { left: calc(50% + 36px) !important; }
+
+body.app .heroGridTexture {
+  opacity: 0.12;
+  background-size: 56px 56px;
+  mask-image: linear-gradient(90deg, transparent, #000 48%, transparent);
+}
+
+body.app .heroSplitLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  max-width: 1320px;
+  width: 100%;
+  gap: clamp(36px, 6vw, 92px);
+  align-items: center;
+  justify-content: stretch;
+}
+
+body.app .portfolioAppContent .heroSplitCopy,
+body.app .portfolioAppContent .heroResearchVisual {
+  width: 100% !important;
+  min-width: 0;
+  flex: none !important;
+}
+
+body.app .portfolioAppContent .heroSplitCopy {
+  max-width: none !important;
+}
+
+body.app .portfolioAppContent .heroResearchVisual {
+  max-width: 620px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+body.app .heroSplitInner {
+  max-width: 720px;
+}
+
+body.app .heroSplitStage .badge {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+body.app .portfolioAppContent .heroSplitStage .name-container {
+  display: block;
+  margin: 0 0 26px;
+  font-family: 'Literata', Georgia, serif !important;
+  font-size: 108px !important;
+  font-weight: 500 !important;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+body.app .heroSplitStage .name-word {
+  white-space: normal;
+}
+
+body.app .heroSplitStage .name-surname {
+  color: var(--accent) !important;
+}
+
+body.app .heroSplitStage .heroAbout {
+  max-width: 600px;
+  padding: 0;
+  margin: 0 0 25px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.app .heroSplitStage .heroAbout:hover {
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.app .portfolioAppContent .heroSplitStage .heroAbout h2 {
+  margin-bottom: 12px;
+  font-size: 24px !important;
+  font-weight: 600;
+}
+
+body.app .heroSplitStage .heroAbout p {
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+body.app .heroSplitStage .heroAbout .heroAboutExtra {
+  margin-top: 8px !important;
+}
+
+body.app .heroSplitStage .heroSplitButtons button {
+  min-height: 48px;
+  padding: 13px 20px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+body.app .portfolioAppContent .heroSplitStage .primary-btn {
+  color: var(--accent-contrast, var(--bg)) !important;
+  background: var(--accent) !important;
+  box-shadow: none;
+}
+
+body.app .heroSplitStage .heroScrollCue {
+  bottom: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+body.app .developerConsole {
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel-strong) 72%, var(--bg));
+  box-shadow: 0 24px 70px rgba(20, 35, 29, 0.1);
+}
+
+body.app .consoleChrome,
+body.app .consoleFooter {
+  min-height: 42px;
+  padding: 0 16px;
+  border-color: var(--border);
+}
+
+body.app .consoleContent {
+  padding: clamp(22px, 3vw, 38px);
+}
+
+body.app .portfolioAppContent .consoleFocus h2 {
+  font-family: 'Literata', Georgia, serif !important;
+  font-size: 34px !important;
+  font-weight: 500 !important;
+  color: var(--text) !important;
+  line-height: 1.15;
+}
+
+body.app .about,
+body.app .experience,
+body.app .projectSection,
+body.app .tech-section,
+body.app .dailyThought,
+body.app .contact {
+  scroll-margin-top: 92px;
+}
+
+body.app .aboutContainer,
+body.app .experienceContainer,
+body.app .projectContainer,
+body.app .tech-container,
+body.app .contactContainer {
+  width: min(1240px, 90vw);
+}
+
+body.app .experience .rightPanel {
+  width: min(1240px, calc(100vw - 80px)) !important;
+  margin-inline: auto;
+}
+
+body.app .aboutHeader h2,
+body.app .experienceHeader h2,
+body.app .projectHeader h2,
+body.app .contact h2 {
+  font-family: 'Literata', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+body.app .aboutCard,
+body.app .expCard,
+body.app .projectCard,
+body.app .skillGroup,
+body.app .contactCard {
+  border-radius: 5px !important;
+}
+
+body.app .aboutCard,
+body.app .expCard,
+body.app .projectCard,
+body.app .contactCard {
+  box-shadow: 0 10px 34px rgba(20, 35, 29, 0.07) !important;
+}
+
+body.app .interactive-card:hover,
+body.app .projectCard:hover {
+  transform: translateY(-4px);
+}
+
+body.app .dailyThought {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px),
+    var(--thought-bg) !important;
+  background-size: 42px 42px, auto;
+}
+
+body.app .heroAcademicLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+body.app .heroAcademicLinks a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+body.app .heroAcademicLinks a:hover { color: var(--accent); border-color: var(--accent); }
+body.app .heroAcademicLinks a span { color: var(--accent); font-size: 15px; }
+
+.homeSettings {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+}
+
+.homeSettings > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.homeSettings > summary::-webkit-details-marker { display: none; }
+.homeSettings > summary span:first-child { color: var(--accent); font-size: 18px; }
+
+.homeSettingsPanel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: grid;
+  width: min(310px, calc(100vw - 32px));
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel-strong);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.homeSettingsPanel h2 {
+  margin: 0;
+  font-family: 'Literata', Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.accentSetting,
+.toggleSetting {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.accentSetting input[type="color"] {
+  width: 44px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggleSetting input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.welcomeGate {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.welcomeDialog {
+  width: min(540px, 100%);
+  padding: 42px;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  background:
+    radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.welcomeMark {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Literata', Georgia, serif;
+  font-size: 18px;
+}
+
+.welcomeEyebrow {
+  margin: 28px 0 14px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.welcomeDialog h1 {
+  margin: 0;
+  font-family: 'Literata', Georgia, serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+.welcomeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.welcomeActions button {
+  min-height: 48px;
+  padding: 0 17px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.welcomeActions .welcomeSound {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast, var(--bg)) !important;
+}
+
+body.app .portfolioAppContent .categoryButton.active {
+  color: var(--accent-contrast, #ffffff) !important;
+}
+
+.welcomeActions button:hover { transform: translateY(-2px); }
+
+@media (max-width: 900px) {
+  body.app .portfolioAppContent .heroSplitLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  body.app .heroSplitCopy { max-width: 760px; }
+  body.app .portfolioAppContent .heroResearchVisual { max-width: 720px !important; }
+  body.app .portfolioAppContent .heroSplitStage .name-container { font-size: 82px !important; }
+}
+
+@media (max-width: 760px) {
+  .academicRail { display: none; }
+  .routeContent { margin: 0 0 68px; }
+
+  .mobileAcademicNav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1300;
+    display: grid;
+    min-height: 64px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 5px 8px max(5px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    box-shadow: 0 -7px 24px rgba(20, 35, 29, 0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobileAcademicNav > .academicRailLink,
+  .mobileAcademicMore > summary {
+    min-width: 0;
+    min-height: 52px;
+  }
+
+  .mobileAcademicNav .academicRailLabel { max-width: none; font-size: 9px; }
+  .mobileAcademicNav .academicRailIcon { height: 23px; font-size: 17px; }
+  .mobileAcademicMore { position: relative; }
+  .mobileAcademicMore > summary { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-muted); cursor: pointer; list-style: none; }
+  .mobileAcademicMore > summary::-webkit-details-marker { display: none; }
+  .mobileAcademicMore[open] > summary { color: var(--accent); }
+  .mobileAcademicMenu { position: absolute; right: 0; bottom: calc(100% + 9px); display: grid; width: min(230px, calc(100vw - 24px)); gap: 3px; padding: 8px; border: 1px solid var(--border); background: var(--panel-strong); box-shadow: var(--shadow); }
+  .mobileAcademicMenu .academicRailLink { min-height: 44px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 6px 10px; text-align: left; }
+  .mobileAcademicMenu .academicRailLabel { max-width: none; font-size: 11px; }
+  body.app .navbar { left: 50% !important; }
+  body.app .sharedNavbar { left: 50% !important; }
+  body.app .homeSettings { bottom: 76px; }
+
+  body.app .heroSplitPin { padding: 132px 6vw 76px !important; }
+  body.app .portfolioAppContent .heroSplitStage .name-container { font-size: 68px !important; }
+  body.app .portfolioAppContent .heroSplitLayout { grid-template-columns: minmax(0, 1fr); }
+  body.app .heroSplitStage.is-centered .heroSplitInner { align-items: flex-start; text-align: left; }
+  body.app .heroSplitStage.is-centered .name-container { justify-content: flex-start; text-align: left; }
+  body.app .aboutContainer,
+  body.app .experienceContainer,
+  body.app .projectContainer,
+  body.app .tech-container,
+  body.app .contactContainer { width: min(100%, 680px); }
+  .homeSettings { right: 12px; bottom: 12px; }
+}
+
+@media (max-width: 520px) {
+  body.app .heroSplitPin { padding: 146px 20px 70px !important; }
+  body.app .heroSplitLayout { gap: 30px; }
+  body.app .portfolioAppContent .heroSplitStage .name-container { font-size: 52px !important; }
+  body.app .heroSplitStage .heroSplitButtons { width: 100%; }
+  body.app .heroSplitStage .heroSplitButtons button { flex: 1 1 100%; }
+  body.app .consoleContent { padding: 20px 16px; }
+  body.app .heroAcademicLinks { gap: 6px 16px; }
+  body.app .heroAcademicLinks a { font-size: 11px; }
+  .welcomeActions { flex-direction: column; }
+  .welcomeActions button { width: 100%; }
+}
+
+@media (max-height: 700px) {
+  .welcomeDialog { padding: 24px; }
+  .welcomeMark { width: 40px; height: 40px; }
+  .welcomeEyebrow { margin: 18px 0 12px; }
+  .welcomeDialog h1 { font-size: 34px; }
+  .welcomeActions { margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcomeActions button { transform: none !important; }
+}
