@@ -31,12 +31,25 @@ function About() {
       <section id="about" className="about section-padding">
         <div className="aboutContainer">
           <header className="aboutHeader">
-            <span className="aboutTag">ABOUT ME</span>
-            <h2>A research-minded approach to building useful systems.</h2>
-            <p>
-              Computer science graduate working across applied AI, data engineering,
-              and cybersecurity research.
-            </p>
+            <div className="aboutHeaderCopy">
+              <span className="aboutTag">ABOUT ME</span>
+              <h2>A research-minded approach to building useful systems.</h2>
+              <p>
+                Computer science graduate working across applied AI, data engineering,
+                and cybersecurity research.
+              </p>
+            </div>
+            <figure className="aboutCandidPhoto">
+              <img
+                src="/casual.jpeg"
+                alt="Casual portrait of Anurag Karmakar"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>OFF THE DESK</span>
+                <span>A candid moment</span>
+              </figcaption>
+            </figure>
           </header>
 
           <div className="educationGrid">
@@ -115,9 +128,13 @@ function About() {
         }
 
         .aboutHeader {
-          max-width: 900px;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(180px, 0.42fr);
+          align-items: center;
+          gap: clamp(30px, 6vw, 84px);
+          max-width: 1120px;
           margin: 0 auto 58px;
-          text-align: center;
+          text-align: left;
         }
 
         .aboutTag,
@@ -149,10 +166,41 @@ function About() {
 
         .aboutHeader p {
           max-width: 720px;
-          margin: 22px auto 0;
+          margin: 22px 0 0;
           color: var(--text-muted);
           font-size: 1rem;
           line-height: 1.8;
+        }
+
+        .aboutCandidPhoto {
+          width: min(100%, 240px);
+          justify-self: end;
+          margin: 0;
+        }
+
+        .aboutCandidPhoto img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 4 / 5;
+          border: 1px solid var(--border-strong);
+          object-fit: cover;
+          object-position: center 34%;
+        }
+
+        .aboutCandidPhoto figcaption {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          padding-top: 10px;
+          color: var(--text-muted);
+          font-size: 10px;
+        }
+
+        .aboutCandidPhoto figcaption span:first-child {
+          color: var(--accent);
+          font-size: 9px;
+          font-weight: 800;
+          letter-spacing: 1.2px;
         }
 
         .educationGrid {
@@ -339,6 +387,15 @@ function About() {
             width: min(94vw, 760px);
           }
 
+          .aboutHeader {
+            grid-template-columns: minmax(0, 1fr) 190px;
+            gap: 28px;
+          }
+
+          .aboutCandidPhoto {
+            width: 190px;
+          }
+
           .educationGrid,
           .technicalGrid {
             grid-template-columns: 1fr;
@@ -362,11 +419,25 @@ function About() {
           }
 
           .aboutHeader {
+            grid-template-columns: minmax(0, 1fr) 112px;
+            gap: 16px;
             margin-bottom: 38px;
           }
 
           .aboutHeader h2 {
-            font-size: clamp(2.35rem, 11vw, 3.5rem);
+            font-size: clamp(1.9rem, 8vw, 2.6rem);
+          }
+
+          .aboutHeader p {
+            font-size: 0.88rem;
+          }
+
+          .aboutCandidPhoto {
+            width: 112px;
+          }
+
+          .aboutCandidPhoto figcaption {
+            font-size: 9px;
           }
 
           .aboutCard {
@@ -468,7 +539,10 @@ function Navbar({ mode, setMode }) {
         duration: 1.1,
       });
     } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      target.scrollIntoView({ behavior, block: "start" });
     }
   };
 
@@ -1544,7 +1618,10 @@ function Hero() {
                       if (window.__lenis) {
                         window.__lenis.scrollTo(target, { offset: -95, duration: 1.1 });
                       } else {
-                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                          ? "auto"
+                          : "smooth";
+                        target.scrollIntoView({ behavior, block: "start" });
                       }
                     }
                   }} data-cursor="EXPLORE">Explore selected work</button>
@@ -1555,7 +1632,10 @@ function Hero() {
                       if (window.__lenis) {
                         window.__lenis.scrollTo(target, { offset: -95, duration: 1.1 });
                       } else {
-                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                          ? "auto"
+                          : "smooth";
+                        target.scrollIntoView({ behavior, block: "start" });
                       }
                     }
                   }} data-cursor="SAY HELLO">Start a conversation</button>
@@ -1569,7 +1649,22 @@ function Hero() {
               </div>
             </div>
 
-            <aside className="heroResearchVisual" aria-label="Interactive research focus selector">
+            <aside className="heroResearchVisual" aria-label="Profile and interactive research focus selector">
+              <div className="heroIdentityStrip">
+                <figure className="heroPortrait">
+                  <img
+                    src="/Formal%20Indian%20Business%20Portrait%20copy.png"
+                    alt="Formal portrait of Anurag Karmakar"
+                    loading="eager"
+                  />
+                  <figcaption>FORMAL PROFILE</figcaption>
+                </figure>
+                <div className="heroIdentityCopy">
+                  <span>RESEARCHER / ENGINEER</span>
+                  <h2>Curiosity, made useful.</h2>
+                  <p>Applied AI · Data systems · Cybersecurity</p>
+                </div>
+              </div>
               <DeveloperConsole />
             </aside>
           </div>
@@ -2706,6 +2801,8 @@ function ProjectShowcase() {
 // ================= hooks/useSmoothScroll.js =================
 function useSmoothScroll() {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
     const lenis = new Lenis({
       smoothWheel: true,
       duration: 1.2,
@@ -2732,6 +2829,67 @@ function useSmoothScroll() {
       delete window.__lenis;
     };
   }, []);
+}
+
+function ScrollEcgTrace() {
+  const progressRef = useRef(null);
+  const traceRef = useRef(null);
+  const markerRef = useRef(null);
+  const frameRef = useRef(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+          : 0;
+
+        traceRef.current?.setAttribute("stroke-dashoffset", String(1 - progress));
+        markerRef.current?.setAttribute("cy", String(progress * 1000));
+        progressRef.current?.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+      });
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      cancelAnimationFrame(frameRef.current);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  const waveform = "M12 0 V80 H8 L12 88 L6 96 L19 104 L12 112 V280 H8 L12 288 L6 296 L19 304 L12 312 V480 H8 L12 488 L6 496 L19 504 L12 512 V680 H8 L12 688 L6 696 L19 704 L12 712 V880 H8 L12 888 L6 896 L19 904 L12 912 V1000";
+
+  return (
+    <div
+      className="scrollEcgTrace"
+      ref={progressRef}
+      role="progressbar"
+      aria-label="Page reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <svg viewBox="0 0 24 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path className="ecgTrack" d={waveform} />
+        <path
+          className="ecgSignal"
+          d={waveform}
+          pathLength="1"
+          strokeDasharray="1"
+          ref={traceRef}
+        />
+        <circle className="ecgMarker" cx="12" cy="0" r="3" ref={markerRef} />
+      </svg>
+      <svg className="ecgHeart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" />
+      </svg>
+    </div>
+  );
 }
 
 
@@ -2806,7 +2964,7 @@ function useAnimations() {
 
 
 export default function Home({
-  mode = "light",
+  mode = "cyber",
   setMode = () => {},
   accent = "",
   setAccent = () => {},
@@ -2816,6 +2974,7 @@ export default function Home({
   setSoundEnabled = () => {},
   startupDialogOpen = false,
 }) {
+  useSmoothScroll();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -2846,6 +3005,7 @@ export default function Home({
         {isLoading && !startupDialogOpen && <PageLoader />}
         <Navbar mode={mode} setMode={setMode} />
         <main>
+          <ScrollEcgTrace />
           <Hero />
           <About />
           <Experience mode={mode} />

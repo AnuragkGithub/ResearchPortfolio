@@ -20,7 +20,7 @@ function accentForeground(hex) {
 }
 
 export default function App({ Component, pageProps }) {
-  const [mode, setMode] = useState("light");
+  const [mode, setMode] = useState("cyber");
   const [accent, setAccent] = useState("");
   const [highContrast, setHighContrast] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);

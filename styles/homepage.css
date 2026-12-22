@@ -6,6 +6,275 @@
   --accent-glow: 0 10px 28px color-mix(in srgb, var(--user-accent) 24%, transparent) !important;
 }
 
+body.app.cyber {
+  --bg: #08070b !important;
+  --bg-gradient: linear-gradient(135deg, #08070b 0%, #100d18 100%) !important;
+  --panel: rgba(24, 21, 31, 0.88) !important;
+  --panel-strong: rgba(20, 17, 26, 0.96) !important;
+  --surface: rgba(255, 255, 255, 0.045) !important;
+  --surface-soft: rgba(255, 255, 255, 0.025) !important;
+  --glass: rgba(19, 17, 24, 0.86) !important;
+  --border: rgba(213, 203, 235, 0.14) !important;
+  --border-strong: rgba(213, 203, 235, 0.22) !important;
+  --text: #f3f0f8 !important;
+  --text-muted: #a7a1b2 !important;
+  --accent: #7958ed !important;
+  --accent-strong: #c3f252 !important;
+  --accent-soft: #a18bf8 !important;
+  --shadow: 0 32px 90px rgba(0, 0, 0, 0.56) !important;
+  --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.28) !important;
+  --stroke: rgba(213, 203, 235, 0.1) !important;
+  --card-bg: rgba(19, 17, 24, 0.82) !important;
+  --border-hover: rgba(195, 242, 82, 0.34) !important;
+  --accent-glow: 0 10px 32px rgba(121, 88, 237, 0.2) !important;
+  --tag-bg: rgba(255, 255, 255, 0.06) !important;
+  --tag-text: #c5c0d0 !important;
+  --accent-contrast: #ffffff !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(rgba(196, 179, 255, 0.07) 0.6px, transparent 0.6px),
+    linear-gradient(135deg, #08070b 0%, #100d18 100%) !important;
+  background-size: 9px 9px, auto !important;
+  color: var(--text) !important;
+}
+
+body.app.dark {
+  --bg: #0a0d0c !important;
+  --bg-gradient: linear-gradient(135deg, #0a0d0c 0%, #111815 100%) !important;
+  --panel: rgba(20, 27, 24, 0.9) !important;
+  --panel-strong: rgba(17, 23, 20, 0.96) !important;
+  --text: #edf2ec !important;
+  --text-muted: #a4afa5 !important;
+  --accent: #8fd7b2 !important;
+  --accent-strong: #c3f252 !important;
+  --accent-soft: #b1e6c6 !important;
+  --border: rgba(202, 222, 207, 0.16) !important;
+  --border-strong: rgba(202, 222, 207, 0.24) !important;
+  --tag-bg: rgba(255, 255, 255, 0.06) !important;
+  --accent-contrast: #13231a !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(rgba(160, 207, 175, 0.065) 0.6px, transparent 0.6px),
+    linear-gradient(135deg, #0a0d0c 0%, #111815 100%) !important;
+  background-size: 9px 9px, auto !important;
+  color: var(--text) !important;
+}
+
+body.app.light {
+  --bg: #f4f4ef !important;
+  --bg-gradient: linear-gradient(135deg, #f8f8f3 0%, #edf0e9 100%) !important;
+  --panel: rgba(255, 255, 250, 0.88) !important;
+  --panel-strong: #fffefa !important;
+  --text: #202b26 !important;
+  --text-muted: #637169 !important;
+  --accent: #28745d !important;
+  --accent-strong: #b35e43 !important;
+  --accent-soft: #85a68e !important;
+  --border: #d9ded4 !important;
+  --border-strong: #bdc9bd !important;
+  --tag-bg: #e9eee7 !important;
+  --accent-contrast: #ffffff !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(rgba(73, 99, 77, 0.07) 0.55px, transparent 0.55px),
+    linear-gradient(115deg, #f8f8f3 0%, #edf0e9 100%) !important;
+  background-size: 8px 8px, auto !important;
+  color: var(--text) !important;
+}
+
+body.app.cyber .navbar,
+body.app.dark .navbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.app.cyber .navbar .clockDot,
+body.app.cyber .heroSplitStage .badge-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent) !important;
+}
+
+body.app.cyber .heroSplitStage {
+  background:
+    radial-gradient(ellipse at 87% 48%, rgba(93, 58, 194, 0.2), transparent 34%),
+    var(--bg-gradient) !important;
+}
+
+body.app.cyber .heroGridTexture {
+  opacity: 0.19;
+  background-image:
+    linear-gradient(rgba(195, 242, 82, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(195, 242, 82, 0.09) 1px, transparent 1px);
+}
+
+.scrollEcgTrace {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  right: clamp(12px, 2.4vw, 34px);
+  display: flex;
+  width: 22px;
+  height: min(64vh, 560px);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.scrollEcgTrace > svg:first-child {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: visible;
+}
+
+.ecgTrack,
+.ecgSignal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ecgTrack {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.ecgSignal {
+  stroke: var(--accent-strong);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent-strong) 62%, transparent));
+}
+
+.ecgMarker {
+  fill: var(--accent-strong);
+  filter: drop-shadow(0 0 5px var(--accent-strong));
+}
+
+.ecgHeart {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  overflow: visible;
+  fill: var(--accent);
+  animation: ecgHeartBeat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes ecgHeartBeat {
+  0%, 72%, 100% { transform: scale(1); }
+  78% { transform: scale(1.2); }
+  84% { transform: scale(1); }
+  90% { transform: scale(1.12); }
+}
+
+@media (max-width: 760px) {
+  .scrollEcgTrace {
+    right: 7px;
+    width: 13px;
+    height: min(52vh, 420px);
+    gap: 5px;
+    opacity: 0.58;
+  }
+
+  .ecgHeart {
+    width: 10px;
+    height: 10px;
+    flex-basis: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .ecgHeart { animation: none; }
+}
+
+.heroIdentityStrip {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.heroPortrait {
+  position: relative;
+  width: 132px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  background: #f7f7f7;
+}
+
+.heroPortrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.heroPortrait figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 7px 8px;
+  background: rgba(8, 7, 11, 0.86);
+  color: #f3f0f8;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.heroIdentityCopy > span {
+  color: var(--accent-strong);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.heroIdentityCopy h2 {
+  margin: 8px 0;
+  color: var(--text);
+  font-family: 'Literata', Georgia, serif;
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.heroIdentityCopy p {
+  max-width: 240px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .heroIdentityStrip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .heroPortrait { width: 108px; }
+}
+
+@media (max-width: 480px) {
+  .heroIdentityStrip {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .heroPortrait { width: 92px; }
+  .heroIdentityCopy h2 { font-size: 19px; }
+  .heroIdentityCopy p { font-size: 10px; }
+}
+
 .app.light:not(.hasCustomAccent) { --accent-contrast: #ffffff !important; }
 .app.dark:not(.hasCustomAccent),
 .app.cyber:not(.hasCustomAccent) { --accent-contrast: #15201c !important; }
