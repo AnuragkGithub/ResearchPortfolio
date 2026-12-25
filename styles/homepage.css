@@ -315,6 +315,7 @@ body.app.cyber .heroGridTexture {
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
+  overflow: hidden;
   place-items: center;
   border: 1px solid var(--accent);
   color: var(--accent);
@@ -757,6 +758,7 @@ body.app .heroAcademicLinks a span { color: var(--accent); font-size: 15px; }
   display: grid;
   width: 46px;
   height: 46px;
+  overflow: hidden;
   place-items: center;
   border: 1px solid var(--accent);
   color: var(--accent);
@@ -856,10 +858,12 @@ body.app .portfolioAppContent .categoryButton.active {
   .mobileAcademicMenu .academicRailLink { min-height: 44px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 6px 10px; text-align: left; }
   .mobileAcademicMenu .academicRailLabel { max-width: none; font-size: 11px; }
   body.app .navbar { left: 50% !important; }
+  body.app .navbar .links { display: none !important; }
   body.app .sharedNavbar { left: 50% !important; }
   body.app .homeSettings { bottom: 76px; }
 
-  body.app .heroSplitPin { padding: 132px 6vw 76px !important; }
+  body.app .heroSplitStage { padding-top: 56px; }
+  body.app .heroSplitPin { padding: 88px 6vw 64px !important; }
   body.app .portfolioAppContent .heroSplitStage .name-container { font-size: 68px !important; }
   body.app .portfolioAppContent .heroSplitLayout { grid-template-columns: minmax(0, 1fr); }
   body.app .heroSplitStage.is-centered .heroSplitInner { align-items: flex-start; text-align: left; }
@@ -873,7 +877,7 @@ body.app .portfolioAppContent .categoryButton.active {
 }
 
 @media (max-width: 520px) {
-  body.app .heroSplitPin { padding: 146px 20px 70px !important; }
+  body.app .heroSplitPin { padding: 92px 20px 64px !important; }
   body.app .heroSplitLayout { gap: 30px; }
   body.app .portfolioAppContent .heroSplitStage .name-container { font-size: 52px !important; }
   body.app .heroSplitStage .heroSplitButtons { width: 100%; }

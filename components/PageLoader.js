@@ -2,7 +2,9 @@ export default function PageLoader() {
   return (
     <div className="pageLoader" role="status" aria-label="Loading portfolio">
       <div className="pageLoaderContent">
-        <span className="pageLoaderMark" aria-hidden="true">AK</span>
+        <span className="pageLoaderMark" aria-hidden="true">
+          <img className="brandPortrait" src="/Formal%20Indian%20Business%20Portrait%20copy.png" alt="" />
+        </span>
         <p className="pageLoaderName">ANURAG KARMAKAR</p>
         <div className="pageLoaderTrack" aria-hidden="true">
           <span />
@@ -30,6 +32,7 @@ export default function PageLoader() {
         }
 
         .pageLoaderMark {
+          overflow: hidden;
           display: grid;
           width: 64px;
           height: 64px;

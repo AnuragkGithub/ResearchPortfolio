@@ -68,7 +68,9 @@ export default function AcademicLayout({
           </div>
 
           <Link className="navBrand" href="/" aria-label="Anurag Karmakar, home">
-            <span className="navMonogram" aria-hidden="true">AK</span>
+            <span className="navMonogram" aria-hidden="true">
+              <img className="brandPortrait" src="/Formal%20Indian%20Business%20Portrait%20copy.png" alt="" />
+            </span>
             <span className="navBrandName">
               <strong>Anurag Karmakar</strong>
               <small>Research · Engineering</small>

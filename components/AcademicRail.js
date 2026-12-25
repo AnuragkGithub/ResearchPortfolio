@@ -36,7 +36,9 @@ export default function AcademicRail() {
   return (
     <>
       <aside className="academicRail" aria-label="Portfolio sections">
-        <Link className="academicRailBrand" href="/#home" aria-label="Anurag Karmakar, overview">AK</Link>
+        <Link className="academicRailBrand" href="/#home" aria-label="Anurag Karmakar, overview">
+          <img className="brandPortrait" src="/Formal%20Indian%20Business%20Portrait%20copy.png" alt="" />
+        </Link>
         <nav>{links.map((link) => renderLink(link))}</nav>
         <a className="academicRailProfile" href="https://scholar.google.com/citations?user=XKO3qUEAAAAJ&hl=en" target="_blank" rel="noreferrer" aria-label="Google Scholar profile" title="Google Scholar profile">
           <span aria-hidden="true">◎</span>

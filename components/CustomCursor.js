@@ -17,6 +17,7 @@ export default function CustomCursor() {
       cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
       cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
       cursor.classList.add("is-visible");
+      document.body.classList.add("customCursorReady");
     };
 
     const setCursorTarget = (event) => {
@@ -40,7 +41,10 @@ export default function CustomCursor() {
       cursor.classList.remove("is-interactive", "is-pressed");
     };
 
-    const hideCursor = () => cursor.classList.remove("is-visible", "is-interactive", "is-pressed");
+    const hideCursor = () => {
+      cursor.classList.remove("is-visible", "is-interactive", "is-pressed");
+      document.body.classList.remove("customCursorReady");
+    };
     const pressCursor = () => cursor.classList.add("is-pressed");
     const releaseCursor = () => cursor.classList.remove("is-pressed");
 
@@ -55,6 +59,7 @@ export default function CustomCursor() {
 
     return () => {
       document.body.classList.remove("customCursorEnabled");
+      document.body.classList.remove("customCursorReady");
       window.removeEventListener("pointermove", moveCursor);
       window.removeEventListener("pointerleave", hideCursor);
       window.removeEventListener("blur", hideCursor);

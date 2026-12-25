@@ -180,7 +180,9 @@ export default function App({ Component, pageProps }) {
       {showWelcome && (
         <div className="welcomeGate">
           <section ref={welcomeRef} className="welcomeDialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-            <div className="welcomeMark" aria-hidden="true">AK</div>
+            <div className="welcomeMark" aria-hidden="true">
+              <img className="brandPortrait" src="/Formal%20Indian%20Business%20Portrait%20copy.png" alt="" />
+            </div>
             <p className="welcomeEyebrow">ANURAG KARMAKAR / RESEARCH &amp; ENGINEERING</p>
             <h1 id="welcome-title">How would you like to enter?</h1>
             <div className="welcomeActions">
